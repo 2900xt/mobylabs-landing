@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { VT323, Space_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
-
-const inter = Inter({
-  variable: "--font-inter",
+// CRT terminal face (DEC VT320) — title and wordmark only.
+const terminal = VT323({
+  variable: "--font-terminal",
   subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const mono = Space_Mono({
+  variable: "--font-mono-readout",
+  subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Moby Labs",
-  description: "AI-powered acoustic buoys preventing cetacean deaths through real-time whale detection and location tracking.",
+  title: "Moby Labs — Keiko 1",
+  description:
+    "Keiko 1 hears whales through your hull and puts their bearing on your navigation display in time to change course.",
 };
 
 export default function RootLayout({
@@ -24,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} font-sans antialiased`}
+        className={`${terminal.variable} ${mono.variable} flex min-h-svh flex-col antialiased`}
       >
         <Navbar />
         {children}

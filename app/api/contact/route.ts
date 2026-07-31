@@ -1,12 +1,10 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { formType, name, email, phone, organization, organizationType, fleetSize, deploymentArea, useCase, additionalInfo } = body;
+    const { name, email, organization, deploymentArea, useCase } = body;
 
     // Validate required fields
     if (!name || !email || !deploymentArea || !useCase) {
@@ -16,29 +14,19 @@ export async function POST(request: Request) {
       );
     }
 
-    // Build email content based on form type
-    const productType = formType === 'buoy' ? 'Buoy Network' : 'Moby Labs SUAM';
-    const priceRange = formType === 'buoy' ? '$150 - $250 per buoy unit' : '$800 - $1,200 per SUAM system';
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const productType = 'Moby Labs Keiko 1';
+    const priceRange = '$800 - $1,200 per Keiko 1 unit';
 
     const emailContent = `
 New Quote Request - ${productType}
 
-Contact Information:
-━━━━━━━━━━━━━━━━━━━━
 Name: ${name}
 Email: ${email}
-${phone ? `Phone: ${phone}` : ''}
-${organization ? `Organization/Vessel: ${organization}` : ''}
-${organizationType ? `Organization Type: ${organizationType}` : ''}
-
-Project Details:
-━━━━━━━━━━━━━━━━━━━━
-Product: ${productType}
-${fleetSize ? `Fleet Size/Coverage: ${fleetSize}` : ''}
-Deployment Area: ${deploymentArea}
-Primary Use Case: ${useCase}
-
-${additionalInfo ? `Additional Information:\n${additionalInfo}` : ''}
+${organization ? `Vessel/Operator: ${organization}` : ''}
+Operating Area: ${deploymentArea}
+Use Case: ${useCase}
 
 Estimated Pricing: ${priceRange}
     `.trim();
