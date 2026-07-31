@@ -7,8 +7,6 @@ import { usePathname } from "next/navigation";
 export default function Navbar() {
   const pathname = usePathname();
 
-  if (pathname && pathname.startsWith("/app")) return null;
-
   return (
     <nav className="mx-auto w-full max-w-2xl shrink-0 px-6 pt-6">
       <div className="flex items-center justify-between">
