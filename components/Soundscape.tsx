@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from "react";
 // frequency rises away from the viewer, and height is loudness. Each kind of
 // sound has its own shape: whale calls are curved ridges, clicks are thin
 // walls, engines are long parallel ridges. A sound lights up once it crosses
-// the listening line: blue for animals, sand for people.
+// the listening line: cyan to white for animals, sand for people.
+// The colors below mirror the theme tokens in app/globals.css; a canvas
+// cannot read CSS variables per stroke cheaply, so they are repeated here.
 
 const ROWS = 58;
 const DEPTH = 3.4;
@@ -15,7 +17,7 @@ const LISTEN = 0.2; // where the listening line sits, in world units
 const CELL = 1.2; // one sound per cell of time
 const VESSEL_CELL = 3.6;
 const SHADES = 14;
-const BG = "#08121e";
+const BG = "#2541b2";
 
 const hash = (x: number, y: number) => {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -239,7 +241,7 @@ export default function Soundscape() {
         body.lineTo(-step, h + 40);
         ctx.fillStyle = BG;
         ctx.fill(body);
-        ctx.strokeStyle = `rgba(125,160,196,${0.1 + near * 0.3})`;
+        ctx.strokeStyle = `rgba(170,190,245,${0.11 + near * 0.33})`;
         ctx.lineWidth = 0.6 + near * 0.5;
         ctx.stroke(ridge);
 
@@ -247,8 +249,8 @@ export default function Soundscape() {
           const g = Math.abs(key) / SHADES;
           const [red, green, blue] =
             key < 0
-              ? [196 + g * 44, 158 + g * 56, 112 + g * 66]
-              : [99 + g * 110, 164 + g * 66, 220 + g * 30];
+              ? [240 + g * 15, 200 + g * 36, 150 + g * 55]
+              : [6 + g * 249, 190 + g * 65, 225 + g * 30];
           ctx.strokeStyle = `rgba(${red | 0},${green | 0},${blue | 0},${Math.min(1, g * 1.5)})`;
           ctx.lineWidth = 0.8 + g * (0.7 + near);
           ctx.stroke(path);
@@ -258,8 +260,8 @@ export default function Soundscape() {
       // The listening line, lying on the surface.
       const zFar = zAt(1);
       const line = ctx.createLinearGradient(0, yAt(zFar), 0, h);
-      line.addColorStop(0, "rgba(99,164,220,0)");
-      line.addColorStop(1, "rgba(99,164,220,0.75)");
+      line.addColorStop(0, "rgba(6,190,225,0)");
+      line.addColorStop(1, "rgba(6,190,225,0.75)");
       ctx.strokeStyle = line;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -284,13 +286,13 @@ export default function Soundscape() {
         // Ships overlap other sounds, so their labels stand a little taller.
         const stem = sound === vessel ? 48 : 30;
         ctx.globalAlpha = alpha;
-        ctx.strokeStyle = sound.human ? "#d0a878" : "#63a4dc";
+        ctx.strokeStyle = sound.human ? "#f3cf9f" : "#06bee1";
         ctx.beginPath();
         ctx.moveTo(x, top - 4);
         ctx.lineTo(x, top - stem);
         ctx.lineTo(x + 8, top - stem);
         ctx.stroke();
-        ctx.fillStyle = "#e8eef6";
+        ctx.fillStyle = "#ffffff";
         ctx.fillText(sound.label, x + 13, top - stem);
         ctx.globalAlpha = 1;
       }
