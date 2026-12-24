@@ -4,10 +4,10 @@ import { Resend } from 'resend';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, organization, deploymentArea, useCase } = body;
+    const { name, email, organization, message } = body;
 
     // Validate required fields
-    if (!name || !email || !deploymentArea || !useCase) {
+    if (!name || !email || !message) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -16,25 +16,20 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    const productType = 'Moby Labs Keiko 1';
-    const priceRange = '$800 - $1,200 per Keiko 1 unit';
-
     const emailContent = `
-New Quote Request - ${productType}
+New message from the Moby Labs site
 
 Name: ${name}
 Email: ${email}
-${organization ? `Vessel/Operator: ${organization}` : ''}
-Operating Area: ${deploymentArea}
-Use Case: ${useCase}
+${organization ? `Organization: ${organization}` : ''}
 
-Estimated Pricing: ${priceRange}
+${message}
     `.trim();
 
     const emailContentConfirm = `
 Dear ${name},
 
-Thank you for your interest in our ${productType}. We have received your quote request and will get back to you shortly.
+Thanks for writing to Moby Labs. We have your message and will reply soon.
     `.trim();
 
     // Send email to Moby Labs contact address
@@ -42,20 +37,26 @@ Thank you for your interest in our ${productType}. We have received your quote r
       from: 'Moby Labs <info@mobylabs.org>', // You'll need to update this with your verified domain
       to: ['contact@mobylabs.org'],
       replyTo: email,
-      subject: `${productType} Quote Request from ${name}`,
+      subject: `Moby Labs message from ${name}`,
       text: emailContent,
     });
+
+    // Resend reports failures in the result instead of throwing.
+    if (data.error) throw new Error(data.error.message);
 
     // Send confirmation email to user
     const data_confirm = await resend.emails.send({
       from: 'Moby Labs <info@mobylabs.org>', // You'll need to update this with your verified domain
       to: [email],
       replyTo: 'contact@mobylabs.org',
-      subject: `${productType} Quote Request from ${name}`,
+      subject: 'We got your message | Moby Labs',
       text: emailContentConfirm,
     });
+    if (data_confirm.error) {
+      console.error('Confirmation email failed:', data_confirm.error);
+    }
 
-    return NextResponse.json({ success: true, data, data_confirm });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Error sending email:', error);
     return NextResponse.json(

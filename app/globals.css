@@ -16,7 +16,6 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-mono-readout);
   --font-mono: var(--font-mono-readout);
-  --font-terminal: var(--font-terminal);
 }
 
 html {
@@ -39,17 +38,34 @@ body {
 /* Component classes live in the components layer so Tailwind utilities
    (text-accent, text-foreground, …) still override them. */
 @layer components {
-  /* CRT terminal display type — wordmark and product name */
+  /* Headings and wordmark */
   .display {
-    font-family: var(--font-terminal), ui-monospace, monospace;
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-family: var(--font-heading), ui-sans-serif, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  /* The home page animation fades out under the text and at the sides */
+  .soundscape {
+    mask-image: linear-gradient(to bottom, transparent 44%, black 68%, black var(--fade, 72%), rgb(0 0 0 / 0.12) calc(var(--fade, 72%) + 9%)),
+      linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-composite: intersect;
+  }
+
+  .enter > * {
+    animation: enter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .enter > :nth-child(3) {
+    animation-delay: 0.2s;
   }
 
   /* Instrument-panel label */
   .label {
-    font-size: 9px;
-    letter-spacing: 0.18em;
+    font-size: 10px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -59,32 +75,51 @@ body {
     font-size: 13px;
   }
 
-  /* A short accent hairline that opens a section */
-  .tick::before {
-    content: "";
-    display: block;
-    width: 18px;
-    height: 1px;
-    background: var(--accent);
-    margin-bottom: 0.6rem;
-  }
 }
 
-/* Long-form legal copy (privacy, terms) */
+/* Long-form legal copy (privacy, terms): headings left, text right */
 .prose {
-  max-width: 64ch;
+  margin-top: 3.5rem;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
+}
+
+.prose section {
+  border-top: 1px solid var(--rule);
+  padding: 1.5rem 0;
 }
 
 .prose h2 {
   color: var(--foreground);
-  font-size: 9px;
+  font-family: var(--font-heading), ui-sans-serif, sans-serif;
+  font-size: 1.25rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-top: 1.5rem;
-  margin-bottom: 0.4rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.prose p,
+.prose ul {
+  max-width: 64ch;
+}
+
+@media (min-width: 768px) {
+  .prose section {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .prose section > * {
+    grid-column: 2;
+  }
+
+  .prose section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    margin-bottom: 0;
+  }
 }
 
 .prose p {
@@ -102,10 +137,13 @@ body {
 }
 
 .prose li::before {
-  content: "—";
+  content: "";
   position: absolute;
   left: 0;
-  color: var(--rule);
+  top: 0.75em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--muted);
 }
 
 .prose a {
@@ -116,4 +154,23 @@ body {
 .prose a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (min-width: 640px) {
+  .soundscape {
+    --fade: 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter > * {
+    animation: none;
+  }
 }

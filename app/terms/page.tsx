@@ -1,65 +1,106 @@
-export default function TermsOfService() {
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms | Moby Labs",
+  description: "The terms for using the Moby Labs website.",
+};
+
+export default function Terms() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-10">
-      <p className="label tick">Legal</p>
-      <h1 className="display text-4xl leading-[0.9]">Terms of Service</h1>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-20 pt-12 sm:pt-16">
+      <h1 className="display text-5xl leading-none sm:text-7xl">Terms</h1>
+      <p className="mt-6 text-muted">Last updated December 24, 2026</p>
 
-      <div className="prose mt-8">
-          <section>
-            <h2>1. Acceptance of Terms</h2>
-            <p>
-              By accessing and using the Moby Labs website and services, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
-            </p>
-          </section>
-
-          <section>
-            <h2>2. Use of Services</h2>
-            <p>
-              Moby Labs provides AI-powered whale detection technology and related services. You agree to use our services only for lawful purposes and in accordance with these terms.
-            </p>
-          </section>
-
-          <section>
-            <h2>3. Intellectual Property</h2>
-            <p>
-              All content, technology, and materials on this website are the property of Moby Labs and are protected by intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.
-            </p>
-          </section>
-
-          <section>
-            <h2>4. Disclaimer of Warranties</h2>
-            <p>
-              Our services are provided &quot;as is&quot; without warranties of any kind, either express or implied. Moby Labs does not guarantee that our services will be uninterrupted or error-free.
-            </p>
-          </section>
-
-          <section>
-            <h2>5. Limitation of Liability</h2>
-            <p>
-              Moby Labs shall not be liable for any indirect, incidental, special, or consequential damages arising from the use or inability to use our services.
-            </p>
-          </section>
-
-          <section>
-            <h2>6. Changes to Terms</h2>
-            <p>
-              We reserve the right to modify these terms at any time. Continued use of our services after changes constitutes acceptance of the modified terms.
-            </p>
-          </section>
-
-          <section>
-            <h2>7. Contact</h2>
-            <p>
-              For questions about these Terms of Service, please contact us at{" "}
-              <a href="mailto:contact@mobylabs.org">
-                contact@mobylabs.org
-              </a>
-            </p>
-          </section>
-
-          <p className="label pt-6">
-            Last updated: January 8, 2026
+      <div className="prose">
+        <section>
+          <h2>Using this site</h2>
+          <p>
+            These terms cover mobylabs.org, the website of Moby Labs. By using
+            the site you agree to them. If you don&apos;t agree, please
+            don&apos;t use it. Use the site lawfully, and don&apos;t try to
+            break it, overload it or get into parts that aren&apos;t public.
           </p>
+        </section>
+
+        <section>
+          <h2>What we offer today</h2>
+          <p>
+            Our technology is in development. Nothing on this site is an offer
+            to sell a product or service, or a promise about what one will do.
+            Any future product or pilot will have its own written agreement.
+          </p>
+        </section>
+
+        <section>
+          <h2>Not for navigation or safety</h2>
+          <p>
+            The home page animation is simulated. It doesn&apos;t show real
+            detections. Don&apos;t use anything on this site to navigate, to
+            avoid marine animals or to meet a legal or permit requirement.
+          </p>
+        </section>
+
+        <section>
+          <h2>Our work</h2>
+          <p>
+            The text, design, code and images on this site belong to Moby Labs
+            unless we say otherwise. You can link to the site and quote it with
+            credit. Ask us before copying more than that. Code we publish
+            elsewhere follows the license it comes with.
+          </p>
+        </section>
+
+        <section>
+          <h2>Messages you send us</h2>
+          <p>
+            Please don&apos;t send confidential information through the contact
+            form. Our <a href="/privacy">privacy policy</a> covers how we handle
+            your details.
+          </p>
+        </section>
+
+        <section>
+          <h2>Links to other sites</h2>
+          <p>
+            We link to papers, code and news on sites we don&apos;t run, and
+            we aren&apos;t responsible for what&apos;s on them.
+          </p>
+        </section>
+
+        <section>
+          <h2>No warranty</h2>
+          <p>
+            The site is provided &quot;as is&quot;, without warranties of any
+            kind, express or implied. We don&apos;t guarantee that it will
+            always be available, accurate or free of errors.
+          </p>
+        </section>
+
+        <section>
+          <h2>Limit of liability</h2>
+          <p>
+            As far as the law allows, Moby Labs isn&apos;t liable for indirect,
+            incidental, special or consequential damages that come from using
+            this site or being unable to use it.
+          </p>
+        </section>
+
+        <section>
+          <h2>Changes</h2>
+          <p>
+            We may update these terms. When we do, we&apos;ll change the date at
+            the top of this page. Using the site after that means you accept the
+            new terms.
+          </p>
+        </section>
+
+        <section>
+          <h2>Contact</h2>
+          <p>
+            Questions about these terms:{" "}
+            <a href="mailto:contact@mobylabs.org">contact@mobylabs.org</a>
+          </p>
+        </section>
       </div>
     </main>
   );
